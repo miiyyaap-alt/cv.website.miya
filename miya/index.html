@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ockta Miyana Putri — CV</title>
+<meta name="description" content="CV online Ockta Miyana Putri">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#2B1B3F;
+  --ink-soft:#5d4f6e;
+  --paper:#F8F5FB;
+  --panel:#2B1B3F;
+  --panel-text:#F1EAF8;
+  --accent:#1E9C8B;
+  --line:#ddd3e8;
+  --sans:"Bricolage Grotesque",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+}
+
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#F1EAF8;
+    --ink-soft:#b8aac9;
+    --paper:#1B1226;
+    --panel:#120B1B;
+    --panel-text:#F1EAF8;
+    --accent:#4FD1BD;
+    --line:#3a2c4d;
+  }
+}
+
+:root[data-theme="light"]{
+  --ink:#2B1B3F;
+  --ink-soft:#5d4f6e;
+  --paper:#F8F5FB;
+  --panel:#2B1B3F;
+  --panel-text:#F1EAF8;
+  --accent:#1E9C8B;
+  --line:#ddd3e8;
+}
+
+:root[data-theme="dark"]{
+  --ink:#F1EAF8;
+  --ink-soft:#b8aac9;
+  --paper:#1B1226;
+  --panel:#120B1B;
+  --panel-text:#F1EAF8;
+  --accent:#4FD1BD;
+  --line:#3a2c4d;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:var(--serif);
+  font-size:1.1rem;
+  line-height:1.7;
+  color:var(--ink);
+  background:var(--paper);
+  display:grid;
+  grid-template-columns:340px 1fr;
+  min-height:100vh;
+}
+
+a{color:inherit}
+
+:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+/* Sidebar */
+aside{
+  position:sticky;
+  top:0;
+  height:100vh;
+  background:var(--panel);
+  color:var(--panel-text);
+  padding:3rem 2rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+/* Foto profil permanen */
+.avatar{
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  background:var(--accent);
+  display:grid;
+  place-items:center;
+  margin-bottom:1.5rem;
+  overflow:hidden;
+  border:0;
+  padding:0;
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+}
+
+aside h1{
+  font:800 2.6rem/1 var(--sans);
+  letter-spacing:-.03em;
+}
+
+aside h1 span{
+  display:block;
+}
+
+.role{
+  margin-top:1rem;
+  font-style:italic;
+  opacity:.85;
+}
+
+nav{
+  margin-top:2.5rem;
+  display:flex;
+  flex-direction:column;
+  gap:.15rem;
+}
+
+nav a{
+  font:600 1rem var(--sans);
+  text-decoration:none;
+  padding:.45rem 0 .45rem 1rem;
+  border-left:3px solid transparent;
+  opacity:.65;
+  transition:opacity .2s,border-color .2s;
+}
+
+nav a:hover{opacity:1}
+
+nav a.active{
+  opacity:1;
+  border-left-color:var(--accent);
+}
+
+.side-foot{
+  display:flex;
+  gap:.6rem;
+  flex-wrap:wrap;
+}
+
+.btn{
+  font:600 .9rem var(--sans);
+  border:1.5px solid currentColor;
+  background:transparent;
+  color:inherit;
+  padding:.5rem .9rem;
+  border-radius:999px;
+  cursor:pointer;
+  text-decoration:none;
+  transition:background .2s,color .2s;
+}
+
+.btn:hover{
+  background:var(--panel-text);
+  color:var(--panel);
+}
+
+/* Main */
+main{
+  padding:4rem clamp(1.5rem,6vw,5rem);
+  max-width:60rem;
+}
+
+section{
+  padding-bottom:3.5rem;
+  margin-bottom:3.5rem;
+  border-bottom:1px solid var(--line);
+}
+
+section:last-of-type{
+  border-bottom:0;
+}
+
+h2{
+  font:800 1.9rem var(--sans);
+  letter-spacing:-.02em;
+  margin-bottom:1.5rem;
+}
+
+.lead{
+  font-size:1.55rem;
+  line-height:1.45;
+  max-width:34ch;
+  font-weight:500;
+}
+
+.about p+p{
+  margin-top:1rem;
+  color:var(--ink-soft);
+  max-width:62ch;
+}
+
+/* Timeline */
+.timeline{
+  list-style:none;
+  position:relative;
+  padding-left:1.6rem;
+  border-left:2px solid var(--line);
+}
+
+.timeline li{
+  position:relative;
+  padding-bottom:2rem;
+}
+
+.timeline li:last-child{
+  padding-bottom:0;
+}
+
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:calc(-1.6rem - 7px);
+  top:.55rem;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--paper);
+  border:3px solid var(--accent);
+}
+
+.timeline h3{
+  font:600 1.2rem var(--sans);
+}
+
+.when{
+  font:400 .95rem var(--sans);
+  color:var(--accent);
+  font-weight:600;
+}
+
+.timeline p{
+  color:var(--ink-soft);
+  margin-top:.3rem;
+  max-width:62ch;
+}
+
+/* Skills */
+.skills{
+  display:grid;
+  gap:1.1rem;
+  max-width:34rem;
+}
+
+.skill{
+  display:grid;
+  grid-template-columns:9rem 1fr 3rem;
+  align-items:center;
+  gap:1rem;
+  font:600 1rem var(--sans);
+}
+
+.bar{
+  height:8px;
+  background:var(--line);
+  border-radius:99px;
+  overflow:hidden;
+}
+
+.bar i{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--accent);
+  border-radius:99px;
+  transition:width 1.1s cubic-bezier(.2,.7,.2,1);
+}
+
+.pct{
+  color:var(--ink-soft);
+  font-weight:400;
+  text-align:right;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin-top:1.8rem;
+}
+
+.tags span{
+  font:400 .95rem var(--sans);
+  padding:.3rem .8rem;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+}
+
+/* Projects */
+.projects{
+  display:grid;
+  gap:1.5rem;
+}
+
+.project{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:.5rem 1.5rem;
+  padding-bottom:1.5rem;
+  border-bottom:1px dashed var(--line);
+}
+
+.project:last-child{
+  border-bottom:0;
+}
+
+.project h3{
+  font:600 1.2rem var(--sans);
+}
+
+.project p{
+  grid-column:1;
+  color:var(--ink-soft);
+  max-width:58ch;
+}
+
+.project a{
+  grid-row:1;
+  grid-column:2;
+  font:600 .95rem var(--sans);
+  color:var(--accent);
+}
+
+/* Contact */
+.contact dl{
+  display:grid;
+  grid-template-columns:7rem 1fr;
+  gap:.6rem 1rem;
+  font-family:var(--sans);
+}
+
+.contact dt{
+  color:var(--ink-soft);
+}
+
+.contact dd{
+  font-weight:600;
+}
+
+footer{
+  font:400 .9rem var(--sans);
+  color:var(--ink-soft);
+  padding-top:1rem;
+}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:1.5rem;
+  left:50%;
+  transform:translate(-50%,150%);
+  background:var(--accent);
+  color:#08231f;
+  font:600 .95rem var(--sans);
+  padding:.7rem 1.2rem;
+  border-radius:999px;
+  transition:transform .3s;
+}
+
+.toast.show{
+  transform:translate(-50%,0);
+}
+
+/* Responsive */
+@media (max-width:860px){
+  body{
+    grid-template-columns:1fr;
+  }
+
+  aside{
+    position:static;
+    height:auto;
+    gap:1.5rem;
+  }
+
+  nav{
+    flex-direction:row;
+    flex-wrap:wrap;
+    gap:.3rem 1rem;
+    margin-top:1.5rem;
+  }
+
+  nav a{
+    border-left:0;
+    border-bottom:3px solid transparent;
+    padding:.2rem 0;
+  }
+
+  nav a.active{
+    border-bottom-color:var(--accent);
+  }
+
+  .skill{
+    grid-template-columns:7rem 1fr 2.5rem;
+  }
+
+  .project{
+    grid-template-columns:1fr;
+  }
+
+  .project a{
+    grid-row:auto;
+    grid-column:1;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* Print */
+@media print{
+  body{
+    display:block;
+    background:#fff;
+    color:#000;
+  }
+
+  aside{
+    position:static;
+    height:auto;
+    background:#fff;
+    color:#000;
+    padding:0 0 1rem;
+  }
+
+  nav,.side-foot,.toast{
+    display:none;
+  }
+
+  .bar i{
+    width:var(--w)!important;
+  }
+
+  main{
+    padding:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<aside>
+  <div>
+    <div class="avatar">
+      <img src="profile-miya.jpeg" alt="Foto Ockta Miyana Putri">
+    </div>
+
+    <h1>
+      <span>Ockta</span>
+      <span>Miyana</span>
+      <span>Putri</span>
+    </h1>
+
+    <p class="role">Web Developer &amp; UI Designer</p>
+
+    <nav aria-label="Navigasi bagian">
+      <a href="#tentang">Tentang</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+
+  <div class="side-foot">
+    <button class="btn" id="theme" type="button">Ganti tema</button>
+    <button class="btn" id="print" type="button">Unduh PDF</button>
+  </div>
+</aside>
+
+<main>
+
+  <section id="tentang" class="about">
+    <p class="lead">Saya membuat tampilan website yang rapi, cepat, dan mudah dipakai.</p>
+
+    <p style="margin-top:1.5rem">
+      Halo, saya Ockta Miyana Putri. Saya senang mengubah ide menjadi halaman web yang nyaman dilihat dan mudah digunakan. Saya terbiasa bekerja dalam tim, belajar hal baru dengan cepat, dan menyelesaikan pekerjaan tepat waktu.
+    </p>
+
+    <p>
+      Saat ini saya mencari kesempatan untuk berkembang sebagai pengembang web dan terlibat dalam proyek yang berdampak bagi pengguna.
+    </p>
+  </section>
+
+  <section id="pengalaman">
+    <h2>Pengalaman</h2>
+
+    <ul class="timeline">
+      <li>
+        <span class="when">2024 – Sekarang</span>
+        <h3>Web Developer — Nama Perusahaan</h3>
+        <p>Membangun dan merawat website perusahaan, memperbaiki kecepatan halaman, dan bekerja sama dengan tim desain untuk menerjemahkan mockup menjadi kode.</p>
+      </li>
+
+      <li>
+        <span class="when">2023 – 2024</span>
+        <h3>Magang Front-End Developer — Nama Perusahaan</h3>
+        <p>Membuat komponen antarmuka yang responsif dan membantu menguji tampilan di berbagai perangkat.</p>
+      </li>
+
+      <li>
+        <span class="when">2022 – 2023</span>
+        <h3>Asisten Laboratorium Komputer — Nama Institusi</h3>
+        <p>Mendampingi mahasiswa belajar dasar pemrograman web dan menyiapkan materi praktikum.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="pendidikan">
+    <h2>Pendidikan</h2>
+
+    <ul class="timeline">
+      <li>
+        <span class="when">2020 – 2024</span>
+        <h3>S1 Teknik Informatika — Nama Universitas</h3>
+        <p>IPK 3,75. Fokus pada pengembangan web dan desain antarmuka pengguna.</p>
+      </li>
+
+      <li>
+        <span class="when">2017 – 2020</span>
+        <h3>SMA / SMK — Nama Sekolah</h3>
+        <p>Jurusan IPA / Rekayasa Perangkat Lunak.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="keahlian">
+    <h2>Keahlian</h2>
+
+    <div class="skills">
+      <div class="skill">
+        <span>HTML &amp; CSS</span>
+        <div class="bar"><i data-w="92"></i></div>
+        <span class="pct">92%</span>
+      </div>
+
+      <div class="skill">
+        <span>JavaScript</span>
+        <div class="bar"><i data-w="80"></i></div>
+        <span class="pct">80%</span>
+      </div>
+
+      <div class="skill">
+        <span>UI Design</span>
+        <div class="bar"><i data-w="85"></i></div>
+        <span class="pct">85%</span>
+      </div>
+
+      <div class="skill">
+        <span>React</span>
+        <div class="bar"><i data-w="70"></i></div>
+        <span class="pct">70%</span>
+      </div>
+
+      <div class="skill">
+        <span>Bahasa Inggris</span>
+        <div class="bar"><i data-w="75"></i></div>
+        <span class="pct">75%</span>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span>Figma</span>
+      <span>Git &amp; GitHub</span>
+      <span>Responsive design</span>
+      <span>Komunikasi</span>
+      <span>Kerja tim</span>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <h2>Proyek</h2>
+
+    <div class="projects">
+      <article class="project">
+        <h3>Website Toko Online UMKM</h3>
+        <a href="#" aria-label="Lihat proyek Website Toko Online UMKM">Lihat proyek</a>
+        <p>Katalog produk dengan keranjang belanja dan pemesanan lewat WhatsApp untuk usaha lokal.</p>
+      </article>
+
+      <article class="project">
+        <h3>Aplikasi Catatan Harian</h3>
+        <a href="#" aria-label="Lihat proyek Aplikasi Catatan Harian">Lihat proyek</a>
+        <p>Aplikasi web sederhana untuk menulis dan mencari catatan, data tersimpan di peramban.</p>
+      </article>
+
+      <article class="project">
+        <h3>Portofolio Fotografer</h3>
+        <a href="#" aria-label="Lihat proyek Portofolio Fotografer">Lihat proyek</a>
+        <p>Galeri foto yang ringan dengan tampilan yang menyesuaikan layar ponsel hingga desktop.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="kontak" class="contact">
+    <h2>Kontak</h2>
+
+    <dl>
+      <dt>Email</dt>
+      <dd>
+        <a href="mailto:ockta.miyana@email.com" id="email">ockta.miyana@email.com</a>
+      </dd>
+
+      <dt>Telepon</dt>
+      <dd>+62 812-3456-7890</dd>
+
+      <dt>Domisili</dt>
+      <dd>Depok, Jawa Barat</dd>
+
+      <dt>LinkedIn</dt>
+      <dd><a href="#">linkedin.com/in/ockta-miyana-putri</a></dd>
+    </dl>
+
+    <p style="margin-top:1.5rem">
+      <button class="btn" id="copy" type="button" style="color:var(--ink)">Salin email</button>
+    </p>
+
+    <footer>© <span id="year"></span> Ockta Miyana Putri</footer>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+
+  // Tahun otomatis
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+  // Navigasi aktif saat halaman di-scroll
+  var links = document.querySelectorAll('nav a');
+
+  var sections = Array.prototype.map.call(links, function(a){
+    return document.querySelector(a.getAttribute('href'));
+  });
+
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){
+          a.classList.toggle(
+            'active',
+            a.getAttribute('href') === '#' + e.target.id
+          );
+        });
+      }
+    });
+  }, {
+    rootMargin:'-30% 0px -60% 0px'
+  });
+
+  sections.forEach(function(s){
+    spy.observe(s);
+  });
+
+  // Animasi bar keahlian
+  var bars = document.querySelectorAll('.bar i');
+
+  bars.forEach(function(b){
+    b.style.setProperty('--w', b.dataset.w + '%');
+  });
+
+  var fill = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        bars.forEach(function(b){
+          b.style.width = b.dataset.w + '%';
+        });
+
+        fill.disconnect();
+      }
+    });
+  }, {
+    threshold:.4
+  });
+
+  fill.observe(document.getElementById('keahlian'));
+
+  // Tema terang dan gelap
+  var root = document.documentElement;
+
+  var dark = window.matchMedia(
+    '(prefers-color-scheme: dark)'
+  ).matches;
+
+  document.getElementById('theme').addEventListener('click', function(){
+    dark = !dark;
+
+    root.setAttribute(
+      'data-theme',
+      dark ? 'dark' : 'light'
+    );
+  });
+
+  // Unduh PDF melalui dialog cetak
+  document.getElementById('print').addEventListener('click', function(){
+    window.print();
+  });
+
+  // Notifikasi
+  var toast = document.getElementById('toast');
+
+  function show(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+
+    setTimeout(function(){
+      toast.classList.remove('show');
+    }, 2000);
+  }
+
+  // Salin email
+  document.getElementById('copy').addEventListener('click', function(){
+    var mail = document.getElementById('email').textContent;
+
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(mail).then(
+        function(){
+          show('Email disalin');
+        },
+        function(){
+          show('Gagal menyalin email');
+        }
+      );
+    }else{
+      show('Salin manual: ' + mail);
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
